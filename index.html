@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Método RIV - Diagnóstico</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+      color: #15335a;
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .logo-placeholder {
+      height: 80px;
+      background: #f0f4f8;
+      border: 2px dashed #1aa9ce;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      border-radius: 8px;
+      color: #1aa9ce;
+      font-size: 14px;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 16px;
+      color: #15335a;
+    }
+    .intro {
+      background: #f8fbfc;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      border-left: 4px solid #1aa9ce;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 12px;
+      color: #15335a;
+      border-bottom: 2px solid #1aa9ce;
+      padding-bottom: 4px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+    input[type="text"], input[type="tel"], textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    .radio-group, .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .radio-group label, .options label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    input[type="radio"] {
+      accent-color: #1aa9ce;
+    }
+    .conditional {
+      margin-top: 8px;
+      padding-left: 16px;
+      display: none;
+    }
+    .conditional.show {
+      display: block;
+    }
+    button {
+      background: #1aa9ce;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+    button:hover {
+      background: #15335a;
+    }
+    .thank-you {
+      display: none;
+      text-align: center;
+      padding: 40px 16px;
+    }
+    .thank-you.show {
+      display: block;
+    }
+    .error {
+      color: #d32f2f;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .required::after {
+      content: " *";
+      color: #d32f2f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo-placeholder">
+      [Espaço para o teu logótipo]
+    </div>
+
+    <div id="form-container">
+      <h1>Método RIV — Diagnóstico</h1>
+      <div class="intro">
+        Este formulário serve para percebermos exactamente onde estás hoje com o inglês — para te ajudarmos da forma certa, sem complicar. Não há respostas certas ou erradas. Não precisas de saber inglês para responder — todas as perguntas podem ser respondidas em português. Leva cerca de 5 minutos.
+      </div>
+
+      <form id="diagnostico-form">
+        <h2>SECÇÃO 1 — Os teus dados</h2>
+
+        <div class="form-group">
+          <label class="required">Nome completo</label>
+          <input type="text" name="nome" required>
+        </div>
+
+        <div class="form-group">
+          <label class="required">Contacto / WhatsApp</label>
+          <input type="tel" name="contacto" required>
+        </div>
+
+        <div class="form-group">
+          <label class="required">Em que língua pensas e falas no dia-a-dia?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="lingua" value="Português" required> Português</label>
+            <label><input type="radio" name="lingua" value="Changana"> Changana</label>
+            <label><input type="radio" name="lingua" value="Ronga"> Ronga</label>
+            <label><input type="radio" name="lingua" value="Outra"> Outra</label>
+          </div>
+          <div class="conditional" id="lingua-outra">
+            <input type="text" name="lingua_outra" placeholder="Qual língua?">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="required">Sabes ler e escrever bem em português?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="portugues" value="Sim" required> Sim</label>
+            <label><input type="radio" name="portugues" value="Mais ou menos"> Mais ou menos</label>
+            <label><input type="radio" name="portugues" value="Não"> Não</label>
+          </div>
+        </div>
+
+        <h2>SECÇÃO 2 — Perguntas de diagnóstico</h2>
+
+        <div class="form-group">
+          <label class="required">Consegues reconhecer algumas palavras em inglês quando ouves música, filmes ou anúncios, mesmo sem entender o significado?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="reconhecer" value="Sim, algumas" required> Sim, algumas</label>
+            <label><input type="radio" name="reconhecer" value="Quase nenhuma"> Quase nenhuma</label>
+            <label><input type="radio" name="reconhecer" value="Nenhuma"> Nenhuma</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="required">Já estudaste inglês antes (escola, curso, aplicação)?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="estudou" value="Sim" required> Sim</label>
+            <label><input type="radio" name="estudou" value="Não"> Não</label>
+          </div>
+          <div class="conditional" id="estudou-extra">
+            <label>O que achas que não funcionou?</label>
+            <textarea name="estudou_porque"></textarea>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="required">Grava-te no telemóvel a tentar ler esta frase e envia o áudio aqui.</label>
+          <p style="margin: 8px 0; font-style: italic;">"My name is ... and I live in Maputo."</p>
+          <input type="file" name="audio" accept="audio/*" required>
+          <small>Formatos aceites: mp3, m4a, wav, etc.</small>
+        </div>
+
+        <div class="form-group">
+          <label class="required">Sabes dizer de cor alguma palavra ou frase em inglês (de músicas, filmes, jogos), mesmo sem saber bem o que significa?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="palavras" value="Sim" required> Sim</label>
+            <label><input type="radio" name="palavras" value="Não, nenhuma"> Não, nenhuma</label>
+          </div>
+          <div class="conditional" id="palavras-extra">
+            <label>Quais?</label>
+            <textarea name="palavras_quais"></textarea>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="required">Quando ouves alguém a falar inglês rápido, sentes que:</label>
+          <div class="radio-group">
+            <label><input type="radio" name="ouvir" value='É tudo "um som só", não separo nada' required> É tudo "um som só", não separo nada</label>
+            <label><input type="radio" name="ouvir" value="Já consigo separar algumas palavras conhecidas"> Já consigo separar algumas palavras conhecidas</label>
+            <label><input type="radio" name="ouvir" value="Consigo seguir quase tudo, mas não sei responder"> Consigo seguir quase tudo, mas não sei responder</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="required">Consegues escrever frases simples em português sem dificuldade?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="escrever" value="Sim" required> Sim</label>
+            <label><input type="radio" name="escrever" value="Mais ou menos"> Mais ou menos</label>
+            <label><input type="radio" name="escrever" value="Não"> Não</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="required">Quanto tempo por dia consegues garantir para praticar, mesmo nos dias mais cheios?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="tempo" value="Até 15 minutos" required> Até 15 minutos</label>
+            <label><input type="radio" name="tempo" value="15 a 30 minutos"> 15 a 30 minutos</label>
+            <label><input type="radio" name="tempo" value="Mais de 30 minutos"> Mais de 30 minutos</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="required">O que te dá mais medo ao pensar em aprender inglês?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="medo" value="Errar na frente de alguém" required> Errar na frente de alguém</label>
+            <label><input type="radio" name="medo" value="Não entender nada do que ouço"> Não entender nada do que ouço</label>
+            <label><input type="radio" name="medo" value="Não saber por onde começar"> Não saber por onde começar</label>
+            <label><input type="radio" name="medo" value="Outro"> Outro</label>
+          </div>
+          <div class="conditional" id="medo-extra">
+            <input type="text" name="medo_outro" placeholder="Qual?">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="required">Já tentaste falar inglês antes e não conseguiste. O que aconteceu nessa altura?</label>
+          <textarea name="tentativa" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="required">Qual é a primeira coisa que gostarias de conseguir dizer ou entender em inglês?</label>
+          <textarea name="primeira" required></textarea>
+        </div>
+
+        <button type="submit">Enviar respostas</button>
+      </form>
+    </div>
+
+    <div class="thank-you" id="thank-you">
+      <h2>Obrigado!</h2>
+      <p>As tuas respostas foram enviadas. Em breve vais receber o teu plano personalizado.</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // SUBSTITUI ESTES VALORES COM OS TEUS DO SUPABASE
+    const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY';
+
+    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Conditional fields
+    document.querySelectorAll('input[name="lingua"]').forEach(r => {
+      r.addEventListener('change', () => {
+        document.getElementById('lingua-outra').classList.toggle('show', r.value === 'Outra' && r.checked);
+      });
+    });
+    document.querySelectorAll('input[name="estudou"]').forEach(r => {
+      r.addEventListener('change', () => {
+        document.getElementById('estudou-extra').classList.toggle('show', r.value === 'Sim' && r.checked);
+      });
+    });
+    document.querySelectorAll('input[name="palavras"]').forEach(r => {
+      r.addEventListener('change', () => {
+        document.getElementById('palavras-extra').classList.toggle('show', r.value === 'Sim' && r.checked);
+      });
+    });
+    document.querySelectorAll('input[name="medo"]').forEach(r => {
+      r.addEventListener('change', () => {
+        document.getElementById('medo-extra').classList.toggle('show', r.value === 'Outro' && r.checked);
+      });
+    });
+
+    document.getElementById('diagnostico-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = form.querySelector('button');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'A enviar...';
+
+      const formData = new FormData(form);
+      const data = {
+        nome: formData.get('nome'),
+        contacto: formData.get('contacto'),
+        lingua: formData.get('lingua'),
+        lingua_outra: formData.get('lingua_outra') || null,
+        portugues: formData.get('portugues'),
+        reconhecer: formData.get('reconhecer'),
+        estudou: formData.get('estudou'),
+        estudou_porque: formData.get('estudou_porque') || null,
+        palavras: formData.get('palavras'),
+        palavras_quais: formData.get('palavras_quais') || null,
+        ouvir: formData.get('ouvir'),
+        escrever: formData.get('escrever'),
+        tempo: formData.get('tempo'),
+        medo: formData.get('medo'),
+        medo_outro: formData.get('medo_outro') || null,
+        tentativa: formData.get('tentativa'),
+        primeira: formData.get('primeira'),
+        created_at: new Date().toISOString()
+      };
+
+      const audioFile = formData.get('audio');
+      let audioUrl = null;
+
+      if (audioFile && audioFile.size > 0) {
+        const fileName = `${Date.now()}_${audioFile.name.replace(/[^a-zA-Z0-9.]/g, '_')}`;
+        const { data: uploadData, error: uploadError } = await supabase.storage
+          .from('audios')
+          .upload(fileName, audioFile);
+
+        if (uploadError) {
+          alert('Erro ao enviar áudio: ' + uploadError.message);
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar respostas';
+          return;
+        }
+
+        const { data: publicUrl } = supabase.storage
+          .from('audios')
+          .getPublicUrl(fileName);
+        audioUrl = publicUrl.publicUrl;
+      }
+
+      data.audio_url = audioUrl;
+
+      const { error } = await supabase
+        .from('respostas')
+        .insert([data]);
+
+      if (error) {
+        alert('Erro ao guardar: ' + error.message);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar respostas';
+        return;
+      }
+
+      document.getElementById('form-container').style.display = 'none';
+      document.getElementById('thank-you').classList.add('show');
+    });
+  </script>
+</body>
+</html>
